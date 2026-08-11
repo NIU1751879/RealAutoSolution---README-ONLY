@@ -129,3 +129,20 @@ flowchart TD
 ## Repository Policy
 This repository is a portfolio artifact. It excludes the proprietary source code, business rules, and deployment configurations to protect intellectual property. It serves to demonstrate professional-grade system architecture and a security-first mindset in the Real Estate Tech sector.
 ```
+
+
+---
+
+## Strategic Post-Mortem & Business Evolution
+
+### Critical Failure Analysis & Lessons Learned
+
+Despite achieving high engineering standards and technical robustness, the strategic trajectory of the project faced fundamental product-market alignment challenges:
+
+* **Unvalidated Value Proposition**: Software development proceeded too rapidly without adequate pre-market validation, resulting in over-engineered solutions for problems that had not been commercially verified.
+* **Redundant Custom Architecture**: Significant engineering effort was spent building proprietary modules (such as custom ticketing workflows and image processing pipelines) that could have been implemented substantially faster using open-source packages or third-party SaaS APIs.
+* **Slow Iteration & Planning Bottlenecks**: Overly rigid architectural planning slowed down product execution, creating friction and impeding rapid pivots based on early user feedback.
+
+### Project Sunset
+* **Market Realignment**: As well-capitalized alternative platforms with higher feature maturity and stronger positioning entered the real estate management space, the competitive advantage narrowed significantly.
+* **Operational Conclusion**: Development was officially finalized and phased out to reallocate engineering resources toward higher-leverage initiatives. The platform serves as a permanent technical case study on edge architecture, RLS security, and product-market timing.
