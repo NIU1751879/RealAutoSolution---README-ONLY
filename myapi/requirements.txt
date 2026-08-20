@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+pydantic
+supabase
+python-jose[cryptography]
+aiofiles
+python-multipart==0.0.6
+postgrest
+requests
+python-dotenv
+redis
+nudenet
+opencv-python-headless

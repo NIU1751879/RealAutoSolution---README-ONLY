@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: fastapi-backend
+    runtime: python
+    pythonVersion: "3.10.19"
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port 10000"
+    envVars:
+      - key: SUPABASE_URL
+        value: "https://kvmfuskshjpbstmnyoxk.supabase.co"
+      - key: SUPABASE_KEY
+        value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2bWZ1c2tzaGpwYnN0bW55b3hrIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0ODA5NjYxMiwiZXhwIjoyMDYzNjcyNjEyfQ.QU_ufQp8QiiTRdXpup6hVvEIuciUBQ8dIU0ggKb-GX4"
