@@ -1,6 +1,6 @@
 
 ```markdown
-# RealAutoSolution---README-ONLY — Architectural Case Study (Private Professional Project)
+# RealAutoSolution
 Professional architectural case study of a multi-tenant Real Estate maintenance & incident management platform. Featuring automated workflows, AI-driven content moderation (NSFW), and secure task orchestration using Next.js 15 and Supabase RLS.
 ---
 
