@@ -1,0 +1,846 @@
+/* PanelScreen.css - Diseño Minimalista con Sidebar */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  background: #ffffff;
+  color: #2d3748;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Sidebar - Navegación Lateral Minimalista y Compacta */
+.sidebar {
+  width: 200px;
+  background: #ffffff;
+  border-right: 1px solid rgba(59, 130, 246, 0.2);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar-header {
+  padding: 16px 12px;
+  border-bottom: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a202c;
+  margin: 0;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidebar.collapsed .sidebar-title {
+  opacity: 0;
+  width: 0;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  position: absolute;
+  right: 8px;
+}
+
+.sidebar-toggle:hover {
+  background: #ffffff;
+  color: #4a5568;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  color: #4a5568;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav-item:hover {
+  background: #ffffff;
+  color: #2d3748;
+  border-left-color: rgba(59, 130, 246, 0.2);
+}
+
+.nav-item.active {
+  background: #ffffff;
+  color: #1a202c;
+  border-left-color: #2d3748;
+  font-weight: 600;
+}
+
+.nav-item-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar.collapsed .nav-item-text {
+  opacity: 0;
+  width: 0;
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid transparent;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header - Diseño Minimalista y Compacto */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid transparent;
+  user-select: none;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #1a202c;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+/* Filters - Diseño Minimalista y Compacto */
+.filters {
+  padding: 0 24px 24px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filters-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filtersLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 12px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 6px;
+  font-size: 13px;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #2d3748;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.searchInput::placeholder {
+  color: #a0aec0;
+  font-weight: 400;
+}
+
+.filtersBtn {
+  background: rgba(59, 130, 246, 0.15);
+  color: #2d3748;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.filtersBtn:hover {
+  background: rgba(59, 130, 246, 0.25);
+  transform: translateY(-1px);
+}
+
+.estadoFilters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.estadoBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #4a5568;
+  font-weight: 500;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.estadoBtn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #2d3748;
+}
+
+.estadoBtn.active {
+  background: rgba(59, 130, 246, 0.3);
+  color: #1a202c;
+  font-weight: 600;
+}
+
+/* Lista y scroll */
+.listContainer {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+  background: #ffffff;
+}
+
+/* Loading y vacío */
+.loading,
+.emptyMessage {
+  text-align: center;
+  font-size: 14px;
+  padding: 40px 0;
+  color: #718096;
+  font-weight: 500;
+}
+
+/* Contrato agrupado - Diseño Minimalista y Compacto */
+.contractBlock {
+  margin-bottom: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.contractBlock:hover {
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.contractHeader {
+  background: #ffffff;
+  color: #2d3748;
+  padding: 12px 16px;
+  border-bottom: 1px solid transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.contractHeader:hover {
+  background: #ffffff;
+}
+
+.contractHeaderContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.contractTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: #1a202c;
+  user-select: none;
+}
+
+.contractSummary {
+  margin-top: 4px;
+}
+
+.contractInfoCompact {
+  font-size: 11px;
+  color: #718096;
+  font-weight: 400;
+}
+
+.contractInfoRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 2px;
+}
+
+.contractInfoRow:last-child {
+  margin-bottom: 0;
+}
+
+.contractInfoItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.contractInfoItem strong {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.contractActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.expandIcon {
+  font-size: 12px;
+  color: #718096;
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.expandIcon.expanded {
+  transform: rotate(180deg);
+}
+
+.incidenciasCount {
+  display: inline-block;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a5568;
+  user-select: none;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Lista de incidencias - Diseño Minimalista y Compacto */
+.contractIncidenciasList {
+  list-style: none;
+  margin: 0;
+  padding: 8px 16px 16px;
+  background: #ffffff;
+}
+
+.incidenciaItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.incidenciaItem:hover,
+.incidenciaItem:focus-visible {
+  background-color: #ffffff;
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.1);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.incidenciaItem:last-child {
+  margin-bottom: 0;
+}
+
+.textoInfo {
+  flex-grow: 1;
+  min-width: 0;
+  user-select: text;
+}
+
+.titulo {
+  margin: 0 0 2px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a202c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fecha {
+  font-size: 11px;
+  color: #718096;
+}
+
+.estadoBadge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: capitalize;
+  margin-left: 8px;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+/* Botón Ver */
+.verBtn {
+  margin-left: 8px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background-color: rgba(59, 130, 246, 0.15);
+  border: none;
+  color: #2d3748;
+  font-weight: 500;
+  font-size: 11px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.verBtn:hover,
+.verBtn:focus {
+  background-color: rgba(59, 130, 246, 0.25);
+  outline: none;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 180px;
+  }
+  
+  .sidebar.collapsed {
+    width: 50px;
+  }
+  
+  .sidebar-header {
+    padding: 12px 8px;
+  }
+  
+  .sidebar-title {
+    font-size: 13px;
+  }
+  
+  .nav-item {
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid transparent;
+  }
+  
+  .sidebar.collapsed {
+    width: 100%;
+  }
+  
+  .sidebar-header {
+    padding: 12px 16px;
+  }
+  
+  .sidebar-nav {
+    padding: 0;
+  }
+  
+  .nav-item {
+    padding: 12px 16px;
+    border-left: none;
+    border-bottom: 1px solid transparent;
+    font-size: 13px;
+  }
+  
+  .nav-item.active {
+    border-left: none;
+    border-bottom-color: transparent;
+  }
+  
+  .sidebar-footer {
+    padding: 12px 16px;
+    border-top: 1px solid transparent;
+  }
+  
+  .main-content {
+    flex: 1;
+  }
+  
+  .header {
+    padding: 10px 16px;
+  }
+  
+  .title {
+    font-size: 16px;
+  }
+  
+  .filters {
+    padding: 6px 16px 10px 16px;
+  }
+  
+  .filters-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .filtersLeft {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .searchInput {
+    min-width: auto;
+  }
+  
+  .estadoFilters {
+    justify-content: flex-start;
+  }
+  
+  .listContainer {
+    padding: 10px 16px;
+  }
+  
+  .contractHeader {
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .contractHeaderContent {
+    width: 100%;
+  }
+  
+  .contractTitle {
+    font-size: 13px;
+  }
+  
+  .contractInfoCompact {
+    font-size: 10px;
+  }
+  
+  .contractInfoRow {
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .contractActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .contractIncidenciasList {
+    padding: 6px 12px 12px;
+  }
+  
+  .incidenciaItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px;
+  }
+  
+  .textoInfo {
+    width: 100%;
+  }
+  
+  .estadoBadge {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+  
+  .verBtn {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .contractHeader {
+    padding: 12px 16px;
+  }
+  
+  .contractTitle {
+    font-size: 1.1rem;
+  }
+  
+  .contractTenant {
+    font-size: 0.9rem;
+  }
+  
+  .incidenciasCount {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+  }
+}
+
+/* Popup de Filtros - Diseño Minimalista */
+.filtersOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(126, 128, 131, 0.188);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.filtersPopup {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+  width: 320px;
+  max-width: 80vw;
+  max-height: 70vh;
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.filtersHeader {
+  background: #ffffff;
+  color: #1a202c;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.filtersHeader h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeBtn:hover {
+  background: rgba(59, 130, 246, 0.15);
+  color: #4a5568;
+}
+
+.filtersContent {
+  padding: 16px 20px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.filterGroup {
+  margin-bottom: 16px;
+}
+
+.filterGroup:last-child {
+  margin-bottom: 0;
+}
+
+.filterGroup label {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.filterInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 6px;
+  font-size: 12px;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+  background: white;
+}
+
+.filterInput:focus {
+  outline: none;
+  border-color: #2d3748;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.filtersActions {
+  padding: 16px 20px;
+  background: #ffffff;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  border-top: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.clearFiltersBtn {
+  background: transparent;
+  color: #718096;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clearFiltersBtn:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #4a5568;
+}
+
+.applyFiltersBtn {
+  background: rgba(59, 130, 246, 0.2);
+  color: #2d3748;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.applyFiltersBtn:hover {
+  background: rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Responsive para el popup */
+@media (max-width: 768px) {
+  .filtersOverlay {
+    padding: 10px;
+  }
+  
+  .filtersPopup {
+    width: 100%;
+    max-width: none;
+  }
+  
+  .filtersHeader {
+    padding: 16px 20px;
+  }
+  
+  .filtersContent {
+    padding: 20px;
+  }
+  
+  .filtersActions {
+    padding: 16px 20px;
+    flex-direction: column;
+  }
+  
+  .clearFiltersBtn,
+  .applyFiltersBtn {
+    width: 100%;
+  }
+}

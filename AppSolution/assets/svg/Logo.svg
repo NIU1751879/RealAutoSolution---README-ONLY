@@ -1,0 +1,10 @@
+<svg width="400" height="150" viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- C grande -->
+  <text x="0" y="120" font-family="Uber, sans-serif" font-weight="bold" font-size="120" fill="#23BAD9">C</text>
+  
+  <!-- c pequeña centrada dentro de la C grande -->
+  <text x="28" y="105" font-family="Uber, sans-serif" font-weight="bold" font-size="90" fill="#015F7E">c</text>
+  
+  <!-- Resto de la palabra ajustando espacio proporcional -->
+  <text x="140" y="120" font-family="Uber, sans-serif" font-weight="bold" font-size="90" fill="#015F7E">AFUR</text>
+</svg>
